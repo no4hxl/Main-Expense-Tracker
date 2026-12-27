@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <script>
+      const savedTheme = localStorage.getItem("expense-tracker-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle(
+        "dark",
+        savedTheme === "dark" || (savedTheme !== "light" && prefersDark)
+      );
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: "class" };</script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="/static/theme.js" defer></script>
+    <style>
+      .calendar-input {
+        color-scheme: light;
+      }
+
+      .dark .calendar-input {
+        color-scheme: dark;
+      }
+
+      input[type="month"].calendar-input::-webkit-calendar-picker-indicator {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-5 text-center sm:px-6 sm:py-6">
+        <a href="/" class="inline-flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6 text-indigo-600 dark:text-indigo-400">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 2.25 18V6A2.25 2.25 0 0 1 4.5 3.75h12" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12h4.5v4.5h-4.5a2.25 2.25 0 0 1 0-4.5Z" />
+          </svg>
+          <span>Expense Tracker</span>
+        </a>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">A clear view of where your money goes.</p>
+        <button
+          id="theme-toggle"
+          type="button"
+          role="switch"
+          aria-label="Dark mode"
+          aria-checked="false"
+          title="Switch to dark mode"
+          class="absolute right-4 top-4 inline-flex h-9 w-16 items-center rounded-full bg-slate-100 p-1 transition-colors hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-700 dark:hover:bg-slate-600 sm:right-6 sm:top-5"
+        >
+          <span class="flex h-7 w-7 translate-x-0 items-center justify-center rounded-full bg-white text-indigo-600 shadow transition-transform duration-200 dark:translate-x-7 dark:bg-slate-950 dark:text-indigo-300">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 dark:hidden">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5m-15 0H3m15.36-6.36-1.06 1.06M6.7 17.3l-1.06 1.06m12.72 0-1.06-1.06M6.7 6.7 5.64 5.64M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden h-4 w-4 dark:block">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.003.803.402Z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
